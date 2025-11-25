@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procurement entry form</title>
+    <link rel="stylesheet" href="/sales.html"> acess to sale page
+<style>
+
+/* =====================
+   GOOGLE FONT
+===================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+/* =====================
+   COLOR SCHEME
+===================== */
+:root {
+    --primary: #0077cc;
+    --secondary: #003f73;
+    --accent: #00b7ff;
+    --bg-light: #f4f7fb;
+    --white: #ffffff;
+}
+
+/* =====================
+   GLOBAL STYLES
+===================== */
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-light);
+    margin: 0;
+    padding: 20px;
+}
+
+/* =====================
+   FORM CONTAINER
+===================== */
+form {
+    background: var(--white);
+    max-width: 850px;
+    padding: 25px;
+    margin: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+
+    /* Flexbox Layout */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Two Columns */
+.form-group {
+    flex: 1 1 calc(50% - 20px);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Full width element */
+.full-width {
+    flex: 1 1 100%;
+}
+
+/* =====================
+   LABELS
+===================== */
+label {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* =====================
+   INPUT FIELDS
+===================== */
+input,
+select,
+textarea {
+    padding: 10px;
+    border: 1px solid #d8d8d8;
+    border-radius: 6px;
+    font-size: 15px;
+    line-height: 1.4;
+    transition: 0.3s;
+    box-shadow: inset 0 0 3px rgba(0,0,0,0.05);
+}
+
+/* Hover and Focus */
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 6px rgba(0, 119, 204, 0.3);
+    outline: none;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: var(--accent);
+}
+
+/* =====================
+   BUTTONS
+===================== */
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* Button Hover */
+button:hover {
+    background: var(--secondary);
+}
+
+/* Button Row */
+.button-row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 600px) {
+    .form-group {
+        flex: 1 1 100%;
+    }
+}
+
+</style>
+<head>
+
+<!--paragraph: p-->
+<!--paragraph level 1 -->
+<h1><mark>Karibu project</mark> </h1>
+
+
+
+</head>
+<body>
+    <!-- link to sales page -->
+     <a href="/sales.html">go to sales pages</a>
+    
+    <h2>procument Entry form</h2>
+
+<form></form>
+
+<!-- supplier information -->
+ <label>suppliier Name:</label>
+ <input type="tel" required>
+
+ <label>purchase Date:</label>
+ <input type="Date required">
+
+ <label>invoice number:</label>
+ <input type="text" required>
+
+ <!-- product information -->
+  <label>product Name:</label>
+  <input type="text" required>
+
+  <label>product category:</label>
+  <select required>
+    <option>Electrinocs</option>
+    <option>stationery</option>
+    <option>furniture</option>
+    <option>groceries</option>
+    <option>other</option>
+  </select>
+
+  <label>quantity:</label>
+  <input type="number" id="equantity" required>
+   <label>total Amount:</label>
+   <input type="number" id="total" readonly>
+
+   <!-- payment method -->
+    <label>Payment Method:</label>
+    <input type="radio" name="method" value="Cash"> Cash
+    <input type="radio" name="method" value="Mobile Money"> Mobile Money
+    <input type="radio" name="method" value="Bank Transfer"> Bank Transfer
+    <input type="radio" name="method" value="Credit"> Credit
+    <br><br>
+
+    <!-- Payment Status -->
+    <label>Payment Status:</label>
+    <input type="radio" name="status" value="Paid"> Paid
+    <input type="radio" name="status" value="Pending"> Pending
+    <input type="radio" name="status" value="Partial"> Partial
+    <br><br>
+
+    <label>Delivery Date:</label>
+    <input type="date">
+
+    <label>Notes / Description:</label>
+    <textarea rows="4"></textarea>
+
+    <label>Receipt Upload:</label>
+    <input type="file" accept="image/*">
+
+    <!-- Buttons -->
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+
+</form>
+
+<script>
+    // Auto-calc total amount
+    const quantity = document.getElementById("quantity");
+    const price = document.getElementById("unitprice");
+    const total = document.getElementById("total");
+
+    function calculateTotal() {
+        if(quantity.value && price.value){
+            total.value = (quantity.value * price.value).toFixed(2);
+        }
+    }
+
+    quantity.addEventListener("input", calculateTotal);
+    price.addEventListener("input", calculateTotal);
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+

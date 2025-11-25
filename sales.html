@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Entry Form</title>
+    
+    <style>
+       /* =====================
+   GOOGLE FONT
+===================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+/* =====================
+   COLOR SCHEME
+===================== */
+:root {
+    --primary: #0077cc;
+    --secondary: #003f73;
+    --accent: #00b7ff;
+    --bg-light: #f4f7fb;
+    --white: #ffffff;
+}
+
+/* =====================
+   GLOBAL STYLES
+===================== */
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-light);
+    margin: 0;
+    padding: 20px;
+}
+
+/* =====================
+   FORM CONTAINER
+===================== */
+form {
+    background: var(--white);
+    max-width: 850px;
+    padding: 25px;
+    margin: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+
+    /* Flexbox Layout */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Two Columns */
+.form-group {
+    flex: 1 1 calc(50% - 20px);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Full width element */
+.full-width {
+    flex: 1 1 100%;
+}
+
+/* =====================
+   LABELS
+===================== */
+label {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* =====================
+   INPUT FIELDS
+===================== */
+input,
+select,
+textarea {
+    padding: 10px;
+    border: 1px solid #d8d8d8;
+    border-radius: 6px;
+    font-size: 15px;
+    line-height: 1.4;
+    transition: 0.3s;
+    box-shadow: inset 0 0 3px rgba(0,0,0,0.05);
+}
+
+/* Hover and Focus */
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 6px rgba(0, 119, 204, 0.3);
+    outline: none;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: var(--accent);
+}
+
+/* =====================
+   BUTTONS
+===================== */
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* Button Hover */
+button:hover {
+    background: var(--secondary);
+}
+
+/* Button Row */
+.button-row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 600px) {
+    .form-group {
+        flex: 1 1 100%;
+    }
+}
+
+    </style>
+</head>
+<!--link to procurement-->
+<link rel="stylesheet" href="css/sales.css">
+<body>
+
+<h2>Sales Entry Form</h2>
+
+<form>
+    <label>Customer Name:</label>
+    <input type="text" required>
+
+    <label>Product Sold:</label>
+    <input type="text" required>
+
+    <label>Quantity:</label>
+    <input type="number" min="1" required>
+
+    <label>Unit Price:</label>
+    <input type="number" step="0.01" required>
+
+    <label>Payment Method:</label>
+    <select>
+        <option>Cash</option>
+        <option>Mobile Money</option>
+        <option>Bank Transfer</option>
+    </select>
+
+    <button type="submit">Submit</button>
+</form>
+
+</body>
+</html>
